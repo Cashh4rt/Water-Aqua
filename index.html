@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water Refilling Station</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><b>Water Refilling Station</b><div id="who" hidden><small id="name"></small> <button id="out">Log out</button></div></header>
+<main>
+<section id="auth" class="box">
+  <div class="hero"><h1>Clean water, delivered to your door.</h1><p>Order your refill online and check its status anytime.</p></div>
+  <div>
+  <h2 id="authTitle">Log in</h2>
+  <form id="login">
+    <div id="extra" hidden><select id="type"><option value="client">I am a customer</option><option value="owner">I own a water station (admin)</option></select><select id="station"></select><input id="sname" placeholder="Your water station name" hidden><input id="full" placeholder="Full name" autocomplete="name"><input id="rphone" type="tel" placeholder="Mobile number"><input id="raddress" placeholder="Delivery address"></div>
+    <input id="email" type="email" placeholder="Email" autocomplete="email" required>
+    <input id="pass" type="password" placeholder="Password (min. 6)" minlength="6" required>
+    <input id="pass2" type="password" placeholder="Confirm password" hidden>
+    <button class="main" id="go">Log in</button>
+    <button type="button" id="signup">Create an account</button>
+  </form>
+  </div>
+</section>
+<section id="app" hidden>
+  <nav id="tabs"></nav>
+
+  <div id="order" class="page">
+    <div class="grid">
+      <div class="box">
+        <h2 id="formTitle">Order water</h2>
+        <form id="orderForm">
+          <div id="cards"></div>
+          <select id="product" hidden></select>
+          <input id="qty" type="number" min="1" max="500" value="1" required aria-label="Quantity">
+          <input id="cname" placeholder="Customer name" required>
+          <input id="phone" placeholder="Mobile number">
+          <input id="address" placeholder="Delivery address">
+          <p>Total: <b id="total"></b></p><br>
+          <button class="main">Place order</button>
+        </form>
+      </div>
+      <div class="box" id="mine"><h2>My orders</h2><div class="scroll"><table id="myTable"></table></div></div>
+    </div>
+  </div>
+
+  <div id="dash" class="page">
+    <nav><select id="year" aria-label="Year"></select><button id="refresh">Refresh</button><button id="csv">Export CSV</button></nav>
+    <div class="grid kpis" id="kpis"></div>
+    <div class="grid">
+      <div class="box"><h2>Monthly sales vs previous year</h2><div class="chart"><canvas id="cMonth"></canvas></div></div>
+      <div class="box"><h2>Last 14 days</h2><div class="chart"><canvas id="cDay"></canvas></div></div>
+      <div class="box"><h2>Sales by product</h2><div class="chart"><canvas id="cProd"></canvas></div></div>
+      <div class="box"><h2>Yearly summary</h2><div class="scroll"><table id="years"></table></div></div>
+    </div>
+  </div>
+
+  <div id="manage" class="page box"><h2>Orders</h2><div class="scroll"><table id="allTable"></table></div></div>
+
+  <div id="history" class="page box">
+    <h2>Sales history</h2>
+    <nav><select id="hYear" aria-label="Year"></select><select id="hMonth" aria-label="Month"></select><input id="hFind" placeholder="Search customer"><button id="hCsv">Export these</button></nav>
+    <p id="hSum"></p><div class="scroll"><table id="hTable"></table></div>
+  </div>
+
+  <div id="report" class="page box">
+    <h2>Yearly report</h2>
+    <nav><select id="rYear" aria-label="Year"></select></nav>
+    <div class="scroll"><table id="rTable"></table></div>
+  </div>
+
+  <div id="expenses" class="page box">
+    <h2>Expenses</h2>
+    <form id="addExp"><input id="edate" type="date" required><input id="edesc" placeholder="Description (electricity, filters, salary)" required><input id="eamt" type="number" min="0.01" step="0.01" placeholder="Amount" required><button class="main">Add expense</button></form>
+    <div class="scroll"><table id="eTable"></table></div>
+  </div>
+
+  <div id="accounts" class="page box"><h2>Create an account for your station</h2>
+    <form id="addUser">
+      <select id="urole"><option value="client">Customer</option><option value="admin">Staff (admin access)</option></select>
+      <input id="uname" placeholder="Full name" required>
+      <input id="uphone" type="tel" placeholder="Mobile number">
+      <input id="uaddress" placeholder="Address">
+      <input id="uemail" type="email" placeholder="Email" autocomplete="off" required>
+      <input id="upass" type="password" placeholder="Temporary password (min. 6)" minlength="6" autocomplete="new-password" required>
+      <button class="main">Create account</button>
+    </form>
+    <h2>Accounts</h2><div class="scroll"><table id="uTable"></table></div></div>
+
+  <div id="prices" class="page box">
+    <h2>Products and prices</h2>
+    <div class="scroll"><table id="prodTable"></table></div><br>
+    <form id="addProd"><input id="pname" placeholder="Product name" required><input id="pprice" type="number" min="0" step="0.01" placeholder="Price" required><button class="main">Add product</button></form>
+  </div>
+</section>
+</main>
+<div id="toast" role="status" hidden></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
